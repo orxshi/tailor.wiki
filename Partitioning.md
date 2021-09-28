@@ -5,6 +5,12 @@ Initially, Gmsh partitiones a mesh into n partitions with the underlying graph p
 
 Out of possible spatial partitioning structures, a natural three-dimensional structure, octree is chosen to organize cells based on their spatial locations. Processes such as registration and refinement on the octree are simultaneous in all processors.
 
-Initially, the octree is 2x2x2. If the problem is pseudo three-dimensional or 2.5 dimensional, the initial octree dimensions are 2x2x1.
+Initially, the octree is 2x2x2. If the problem is pseudo three-dimensional or 2.5 dimensional, the initial octree dimensions are 2x2x1. Each processor registers its mesh-cells into correct bin/voxel of the octree. Registration is based on intersection of AABB of the cell and a bin. Once registration is over, load is calculated in each bin of the octree. There are different possible ways of computing load as shown below.
+
+1. The volume of overlapping meshes.
+2. The number of cells that belong to different meshes.
+3. The number of cells.
+
+The load calculation methods result in better load balance for a typical flow solver in the order from top to bottom. While for the assembler reverse is true. Results indicate that solver takes more than the assembler, therefore, load balance is maintained for the specifically for the flow solver.
 
 <img src="https://github.com/orxshi/tailor/blob/main/images/partitioning.png" width="400" />
