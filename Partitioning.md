@@ -1,3 +1,9 @@
+# Introduction
+
+The following figure shows the flowchart for partitioning of mesh-system. There are three main stages: Initial uni-weight graph partitioning, geometric partitioning and weighted graph partitioning. The last two are inter-connected and executed iteratively.
+
+<img src="https://github.com/orxshi/tailor/blob/main/images/partitioning.png" width="400" />
+
 # Initial uni-weight graph partitioning
 Initially, Gmsh partitiones a mesh into n partitions with the underlying graph partitioner (METIS, Chaco, Scotch, etc.). With default settings of Gmsh, each vertex of graph partitioner has the same weight. This results in partitions which have approximately the same number of cells.  This kind of partitioning is suitable when the time-cost of each cell is the same. For example, for basic flow solvers, the same discretized equation is solved on each cell. However, for overset mesh technique, overlapping mesh cells need to be in the same partitions. For this reason, a geometric partitioning follows the initial uni-weight graph partitioning.
 
@@ -19,4 +25,3 @@ The most-loaded bin of the octree is refined into either 2x2x2 or 2x2x1 sub-bin 
 
 Each vertex of the octree bin is assigned to a graph vertex. Face-to-face connections between bins constitutes the edges of the graph. Unlike the initial graph partitioning, here the weight of each vertex can be different. METIS_PartGraphKway is used to obtain n partitions. If a balanced distribution obtained, partitioning is over and the partitions are going to be distributed to the processors. Otherwise, the bin-loads are recomputed and refinement process continues until balanced distribution is obtained.
 
-<img src="https://github.com/orxshi/tailor/blob/main/images/partitioning.png" width="400" />
