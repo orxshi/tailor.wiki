@@ -1,0 +1,1 @@
+<img src="https://github.com/orxshi/tailor/blob/main/images/partitioning.png" width="400" />
