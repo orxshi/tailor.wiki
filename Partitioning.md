@@ -13,4 +13,10 @@ Initially, the octree is 2x2x2. If the problem is pseudo three-dimensional or 2.
 
 The load calculation methods result in better load balance for a typical flow solver in the order from top to bottom. While for the assembler reverse is true. Results indicate that solver takes more than the assembler, therefore, load balance is maintained for the specifically for the flow solver.
 
+The most-loaded bin of the octree is refined into either 2x2x2 or 2x2x1 sub-bin and the cells are re-registered into the sub-bin.
+
+# Weighted graph partitioning
+
+Each vertex of the octree bin is assigned to a graph vertex. Face-to-face connections between bins constitutes the edges of the graph. Unlike the initial graph partitioning, here the weight of each vertex can be different. METIS_PartGraphKway is used to obtain n partitions. If a balanced distribution obtained, partitioning is over and the partitions are going to be distributed to the processors. Otherwise, the bin-loads are recomputed and refinement process continues until balanced distribution is obtained.
+
 <img src="https://github.com/orxshi/tailor/blob/main/images/partitioning.png" width="400" />
