@@ -1,4 +1,4 @@
 <figure>
-  <img src="https://github.com/orxshi/oneram6/blob/main/images/6.png" width="300">
+  <img src="https://github.com/orxshi/tailor/blob/main/images/partitioning.png" width="300">
   <figcaption>Geometry from isometric view.</figcaption>
 </figure>
